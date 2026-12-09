@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At N=3 every term of the periodic Hamiltonian acts on three distinct sites. This is the first length in the specified physical model.",
+      "clause": "spin-space",
+      "conclusion": "The entire basis of size 2^N indexes both rows and columns of the matrices.",
+      "definitions": "Boolean words index the complete tensor-product basis, with true denoting up.",
+      "dependencies": "Fin indexes the N sites, Bool gives the two local basis labels, and matrices over the complex field describe linear operators.",
+      "hypotheses": "The underlying space is the full tensor product, so each coordinate describes a local spin with either of the two basis states.",
+      "nonvacuity": "At N=3 there are eight independent spin-word basis vectors, including the all-up and all-down words.",
+      "quantifiers": "N natural, with N ≥ 3 in the periodic three-site model.",
+      "scope_and_credit": "Andrei G. Pronko, arXiv:2507.18291v2, §2.1, Theorem 2 (3.1), and §4.2 Conjecture 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weights zero and N give the endpoint sectors, with no out-of-range weight transition.",
+      "clause": "generators",
+      "conclusion": "The raising entry is exactly the weight-increase indicator. The lowering entry is its transpose.",
+      "definitions": "Each such pair uniquely determines local exponents, +1 for down→up, −1 for up→down, and 0 for equality. Every nonzero local entry is 1. Their sum is the up-count difference.",
+      "dependencies": "Finset.filter and Finset.card implement the number of up spins. Matrix.transpose reverses the input and output indices.",
+      "hypotheses": "The two local ladder matrices of §2.1 act on their own sites, with the remaining sites given by the local exponents in (3.1).",
+      "nonvacuity": "At N=3 an all-down word maps to the sum of the three weight-one words.",
+      "quantifiers": "For every N in the target domain and every pair of input and output words of length N, the generator entry is specified.",
+      "scope_and_credit": "Andrei G. Pronko, arXiv:2507.18291v2, §2.1, Theorem 2 (3.1), and §4.2 Conjecture 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N=3 and all larger N both matrices are nonzero.",
+      "clause": "generated-algebra",
+      "conclusion": "The exact generated complex Lie algebra is the object classified.",
+      "definitions": "LieRing.ofAssociativeRing gives the matrix commutator XY−YX, and LieSubalgebra.lieSpan is the smallest complex Lie subalgebra containing both matrices.",
+      "dependencies": "Mathlib.Algebra.Lie.Classical, LieSubalgebra.lieSpan.",
+      "hypotheses": "No restriction to ground states and no extra generators.",
+      "nonvacuity": "A down-to-up transition exhibits a nonzero coefficient of a generator.",
+      "quantifiers": "For every natural number N with 3 ≤ N, take the complex Lie span of exactly the two raising and lowering matrices in the full word basis.",
+      "scope_and_credit": "Andrei G. Pronko, arXiv:2507.18291v2, §2.1, Theorem 2 (3.1), and §4.2 Conjecture 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=1,2 extend the matrix formula and yield sl₂, the common B₁=C₁. N=3,4 give rank 2 and N=5 gives rank 3.",
+      "clause": "rank-and-parity",
+      "conclusion": "The odd branch asserts Bₙ and the even branch Cₙ, preserving the original conjecture. The specified types encode rank n.",
+      "definitions": "Natural (N+1)/2 equals ⌈N/2⌉. Mathlib so uses the identity symmetric form on Fin (2*rank+1), and sp uses the canonical alternating form on Fin rank ⊕ Fin rank. Over ℂ these are the standard B and C types of rank n.",
+      "dependencies": "Mathlib.Algebra.Lie.Classical, LieEquiv, Nonempty and natural arithmetic.",
+      "hypotheses": "N≥3 is the physical model range of three distinct neighbors.",
+      "nonvacuity": "Every N≥3 is admissible. In particular N=5 is a decisive test of the stated type.",
+      "quantifiers": "Universal N≥3 and an isomorphism in each parity branch.",
+      "scope_and_credit": "Andrei G. Pronko, arXiv:2507.18291v2, §2.1, Theorem 2 (3.1), and §4.2 Conjecture 3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d33008de6852004a22edbd006a73ae75a520d25c0ee371dd19e0243042a21668",
+  "repository": "lean4human/L4H-20261209-001405-7959-PronkoFredkinRaisingLoweringLieAlgebra",
+  "reviewer_operation": "site-review-y0ufCFr6p12IAzgWuuBdCuDIMGIhZojozcW42laBcTY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen 2025-09-30 arXiv v2 PDF by Andrei G. Pronko states Conjecture 3 on p. 10 exactly with rank ceil(N/2), B type on odd N and C type on even N. Its Theorem 2 (3.1) uses the tensor products of local σ−, I, σ+ from §2.1. A pair of basis words fixes the unique possible exponent string and its sum is the change of up-spin count, so the Lean indicator matrices and transpose reproduce both generators on the full tensor space. The complex Lie span is precisely the commutator algebra. The standard complex so and sp matrix algebras, as defined by the pinned Mathlib, encode the ranks and the printed parity conditions. The physical three-site range is N≥3. Extending to N=1,2 adds only true rank-one assertions. Section 4.2 and the conclusion describe the result as a conjecture based on N≤10. Crossref confirms the journal author, DOI, and year, and the locally archived IOP abstract repeats the same parity assignment. The journal full text and later published resolution remain unverified. The companion written argument gives a refutation at N=5 by restricting faithfully to the six weight-sum coordinates, whereas every nontrivial complex so₇ representation has dimension at least seven. It also proves the reverse parity classification by the invariant alternating or symmetric form and simple root generators. A Lean proof of the refutation is still missing. The frozen target elaborates under the matched Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+  "source_digest": "fe9b34627cdd3812fa3ef83090139e426f4d671a43a357c05465006714b8e6e6",
+  "target_id": "proposition"
+}

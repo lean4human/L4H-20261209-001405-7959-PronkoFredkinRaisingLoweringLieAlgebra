@@ -24,6 +24,30 @@
           "value": "猜想要求确定两个非局域自旋升降算子所生成的完整复李代数，并区分同秩的正交型和辛型。"
         }
       },
+      "review": {
+        "boundary_cases": "N≥3 for distinct neighboring sites. Both generators are defined at N=1,2 and generate rank-one Lie algebras. N=5 is the first odd chain at rank three.",
+        "correspondence": {
+          "conclusion": "Rank ceil(N/2), B type at odd length and C type at even length, expressed by Lie algebra isomorphisms.",
+          "correspondence": "The frozen 2025-09-30 arXiv v2 PDF by Andrei G. Pronko states Conjecture 3 on p. 10 exactly with rank ceil(N/2), B type on odd N and C type on even N. Its Theorem 2 (3.1) uses the tensor products of local σ−, I, σ+ from §2.1. A pair of basis words fixes the unique possible exponent string and its sum is the change of up-spin count, so the Lean indicator matrices and transpose reproduce both generators on the full tensor space. The complex Lie span is precisely the commutator algebra. The standard complex so and sp matrix algebras, as defined by the pinned Mathlib, encode the ranks and the printed parity conditions. The physical three-site range is N≥3. Extending to N=1,2 adds only true rank-one assertions. Section 4.2 and the conclusion describe the result as a conjecture based on N≤10. Crossref confirms the journal author, DOI, and year, and the locally archived IOP abstract repeats the same parity assignment. The journal full text and later published resolution remain unverified. The companion written argument gives a refutation at N=5 by restricting faithfully to the six weight-sum coordinates, whereas every nontrivial complex so₇ representation has dimension at least seven. It also proves the reverse parity classification by the invariant alternating or symmetric form and simple root generators. A Lean proof of the refutation is still missing. The frozen target elaborates under the matched Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+          "definitions": "The full spin-word basis and indicator transition matrices reproduce (3.1). The bracket is the associative matrix commutator.",
+          "hypotheses": "N≥3, with every complex spin-word matrix coefficient included.",
+          "reviewer": "site-review-y0ufCFr6p12IAzgWuuBdCuDIMGIhZojozcW42laBcTY",
+          "scope": "The full literal Conjecture 3 in the physical periodic-chain range. The N=1,2 matrix extension gives the rank-one isomorphism for both parity cases. The source registration is an open conjecture, and a written refutation is recorded with formal verification pending.",
+          "source_statement": "arXiv:2507.18291v2, §4.2 Conjecture 3, p. 10, with definitions in §2.1 and (3.1)."
+        },
+        "dependencies": "Mathlib.Algebra.Lie.Classical, Mathlib.Basic.Complex.Basic, Mathlib.Data.Fintype.Pi. Frozen Target.lean matches the context digest and elaborates in the repository-pinned environment.",
+        "domains": "N natural, Fin N → Bool, square complex matrices, Lie subalgebras over ℂ.",
+        "evidence": {
+          "audit_sha256": "0b1797227128c6d4e7775c427a394b7e6daa2d654cbc1e6494b0c3247532fd2f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d33008de6852004a22edbd006a73ae75a520d25c0ee371dd19e0243042a21668"
+        },
+        "nonvacuity": "For every N≥3, choose the all-down word and a word with one up spin. The corresponding raising entry is 1 and the reverse lowering entry is 1.",
+        "preparer": "site-publication-981d18c6974914842e9d41ac4b1705706ffa497e",
+        "reviewer": "site-review-y0ufCFr6p12IAzgWuuBdCuDIMGIhZojozcW42laBcTY",
+        "source_sha256": "fe9b34627cdd3812fa3ef83090139e426f4d671a43a357c05465006714b8e6e6",
+        "target_digest": "0e46766c1158e0efc744c6d923b8266827029cb1200732ef236945fcee7aaa5c"
+      },
       "source": {
         "authors": [
           "Andrei G. Pronko"
@@ -34,7 +58,7 @@
         "revision": "981d18c6974914842e9d41ac4b1705706ffa497e",
         "sha256": "fe9b34627cdd3812fa3ef83090139e426f4d671a43a357c05465006714b8e6e6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0e46766c1158e0efc744c6d923b8266827029cb1200732ef236945fcee7aaa5c"
     }
   }
